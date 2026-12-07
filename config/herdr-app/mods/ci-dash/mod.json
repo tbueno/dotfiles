@@ -1,0 +1,11 @@
+{
+  "place": "none",
+  "palette": [
+    {
+      "title": "CI runs",
+      "command": "pane.split",
+      "args": { "direction": "right", "mod": "ci-dash" },
+      "words": "CI Dash GitHub Actions workflows artifacts"
+    }
+  ]
+}

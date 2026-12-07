@@ -3,6 +3,7 @@
   imports = [
     ./programs/claude-zellij-whip.nix
     ./programs/git.nix
+    ./programs/herdr.nix
     ./programs/neovim.nix
     ./programs/wezterm.nix
     ./programs/zellij.nix

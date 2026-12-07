@@ -19,6 +19,7 @@ packages:
   - docker
   - git
   - go
+  - herdr
   - jetbrains-mono
   - lazygit
   - tuxedo

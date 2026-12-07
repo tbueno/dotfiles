@@ -4,3 +4,7 @@ zsh/history
 *.swp
 zsh/history
 oh-my-zsh/cache/.zsh-update
+
+# Herdr writes editor support files beside the linked mod sources.
+/config/herdr-app/**/*.d.ts
+/config/herdr-app/**/jsconfig.json

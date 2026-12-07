@@ -1,0 +1,14 @@
+{
+  "place": "none",
+  "palette": [
+    {
+      "title": "tuxedo",
+      "command": "pane.split",
+      "args": {
+        "direction": "right",
+        "argv": ["/opt/homebrew/bin/tuxedo", "/Users/bueno/dev/todo.txt"]
+      },
+      "words": "todo tasks"
+    }
+  ]
+}

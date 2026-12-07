@@ -1,0 +1,11 @@
+{
+  "programs": {
+    "zellij": {
+      "name": "Zellij",
+      "icon": "icons/tmux.svg",
+      "tint": true,
+      "tile": "#1bb91f",
+      "color": "#ffffff"
+    }
+  }
+}
