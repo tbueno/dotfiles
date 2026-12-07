@@ -15,6 +15,7 @@
   home = {
     sessionPath = [
       "$HOME/dev/dotfiles/bin"
+      "$HOME/.local/bin"
     ];
   };
 }
