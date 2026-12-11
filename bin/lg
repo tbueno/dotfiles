@@ -1,0 +1,11 @@
+#!/bin/sh
+
+if [ -n "${ZELLIJ:-}" ]; then
+  exec zellij run --floating --close-on-exit --name lg --width 70% --height 70% -x 15% -y 15% -- lazygit "$@"
+fi
+
+if [ -n "${HC_TERMINAL_ID:-}" ]; then
+  exec lgpeek "$@"
+fi
+
+exec lazygit "$@"

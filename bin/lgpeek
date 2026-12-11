@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+started=$(hc run --json --bg --rm --no-notify --cwd "$PWD" -- lazygit "$@")
+terminal=$(printf '%s\n' "$started" | jq -er '.address | strings | select(length > 0)')
+
+# The desktop app can learn about the new core terminal after hc returns.
+attempt=1
+while :; do
+  if reply=$(herdr-app 'do' terminal.peek --terminal "$terminal" 2>&1); then
+    exit 0
+  else
+    peek_status=$?
+  fi
+
+  if [ "$attempt" -ge 10 ] || ! printf '%s\n' "$reply" |
+    jq -e --arg message "no running terminal \"$terminal\"" '.error == $message' >/dev/null 2>&1; then
+    printf '%s\n' "$reply" >&2
+    hc kill "$terminal" >&2 || :
+    exit "$peek_status"
+  fi
+
+  sleep 0.1
+  attempt=$((attempt + 1))
+done
